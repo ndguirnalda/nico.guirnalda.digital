@@ -14,7 +14,7 @@ const skills = [
   {
     number: "03",
     title: "Web development",
-    items: ["WordPress", "Elementor", "HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    items: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "MySQL"],
   },
   {
     number: "04",
