@@ -1,5 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap");
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Minipax";
+  src: url("https://fonts.cdnfonts.com/s/26187/Minipax-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   --ink: #0b0b0a;
@@ -7,8 +15,9 @@
   --yellow: #f4d80b;
   --muted: #a4a39c;
   --line: rgba(11, 11, 10, 0.17);
-  --display: "Syne", sans-serif;
-  --body: "DM Sans", sans-serif;
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Bricolage Grotesque", sans-serif;
+  --accent: "Minipax", Georgia, serif;
 }
 
 html {
@@ -316,6 +325,7 @@ html {
   initial-value: 295deg;
 }
 
+.site-header.is-compact::before,
 .hero::before,
 .education-card::before {
   background: conic-gradient(
@@ -334,6 +344,12 @@ html {
   position: absolute;
 }
 
+.site-header.is-compact::before {
+  border-radius: inherit;
+  inset: -1px;
+  padding: 1px;
+}
+
 .hero::before {
   border-radius: 50%;
   height: 520px;
@@ -343,6 +359,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .site-header.is-compact::before,
   .hero::before,
   .education-card::before {
     animation: neon-border-orbit 6s linear infinite;
@@ -395,7 +412,8 @@ html {
 .hero h1 em {
   color: var(--yellow);
   display: block;
-  font-family: Georgia, serif;
+  font-family: var(--accent);
+  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.06em;
   margin-left: 3vw;
@@ -1315,7 +1333,6 @@ html {
 
 .education-card::before {
   inset: -1px;
-  padding: 2px;
   z-index: 1;
 }
 
@@ -1415,7 +1432,8 @@ html {
 }
 
 .contact h2 em {
-  font-family: Georgia, serif;
+  font-family: var(--accent);
+  font-style: normal;
   font-weight: 400;
 }
 
