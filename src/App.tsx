@@ -237,12 +237,89 @@ function ProjectVisual({ type }: { type: string }) {
 const heroIntro =
   "I'm Nico Guirnalda, a web and graphic designer creating thoughtful interfaces, brand visuals and digital experiences.";
 
+const accessOptions = [
+  ["text", "Larger text"],
+  ["contrast", "High contrast"],
+  ["links", "Underline links"],
+  ["motion", "Reduce motion"],
+] as const;
+
+const defaultAccess = { text: false, contrast: false, links: false, motion: false };
+
+function AccessibilityPanel({
+  settings,
+  onChange,
+}: {
+  settings: typeof defaultAccess;
+  onChange: (settings: typeof defaultAccess) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    setOpen(false);
+    trigger.current?.focus();
+  };
+
+  return (
+    <aside
+      aria-label="Accessibility"
+      className="fixed bottom-4 left-4 z-[60] grid justify-items-start gap-2"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") close();
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        aria-label="Accessibility settings"
+        aria-expanded={open}
+        aria-controls="accessibility-settings"
+        onClick={() => setOpen(!open)}
+        className="grid size-12 cursor-pointer place-items-center rounded-full bg-[#f4d80b] text-[#0b0b0a] shadow-lg ring-1 ring-[#0b0b0a]"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-2">
+          <circle cx="12" cy="4" r="2" />
+          <path d="m4 8 8 2 8-2m-8 2v5m0 0-4 6m4-6 4 6" strokeLinecap="round" />
+        </svg>
+      </button>
+      <section
+        id="accessibility-settings"
+        aria-labelledby="accessibility-title"
+        hidden={!open}
+        className="order-first max-h-[calc(100dvh-6rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto border border-[#f4d80b] bg-[#11110f] p-4 text-sm text-white shadow-xl"
+      >
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <h2 id="accessibility-title" className="text-lg font-bold">Accessibility</h2>
+          <button type="button" onClick={close} className="min-h-11 cursor-pointer px-2 underline">
+            Close
+          </button>
+        </div>
+        {accessOptions.map(([key, label]) => (
+          <label key={key} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 border-t border-white/30">
+            {label}
+            <input
+              type="checkbox"
+              checked={settings[key]}
+              onChange={(event) => onChange({ ...settings, [key]: event.target.checked })}
+              className="size-5 accent-[#f4d80b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d80b]"
+            />
+          </label>
+        ))}
+        <button type="button" onClick={() => onChange(defaultAccess)} className="mt-2 min-h-11 w-full cursor-pointer bg-[#f4d80b] font-semibold text-[#0b0b0a]">
+          Reset settings
+        </button>
+      </section>
+    </aside>
+  );
+}
+
 export default function App() {
+  const [access, setAccess] = useState(defaultAccess);
   const [typingIntro, setTypingIntro] = useState(false);
   const [introLength, setIntroLength] = useState(0);
 
   useEffect(() => {
-    if (!typingIntro || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!typingIntro || access.motion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let length = 0;
     const timer = window.setInterval(() => {
@@ -251,7 +328,7 @@ export default function App() {
       if (length >= heroIntro.length) window.clearInterval(timer);
     }, 24);
     return () => window.clearInterval(timer);
-  }, [typingIntro]);
+  }, [typingIntro, access.motion]);
 
   const proofPoints = useRef<HTMLDivElement>(null);
   const [proofProgress, setProofProgress] = useState(1);
@@ -259,6 +336,10 @@ export default function App() {
   useEffect(() => {
     const element = proofPoints.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (access.motion) {
+      setProofProgress(1);
+      return;
+    }
     if (!element || motion.matches || !("IntersectionObserver" in window)) return;
 
     let frame = 0;
@@ -285,7 +366,7 @@ export default function App() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [access.motion]);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerCompact, setHeaderCompact] = useState(false);
@@ -339,7 +420,15 @@ export default function App() {
   }, []);
 
   return (
-    <div className="site-shell" data-theme={theme}>
+    <div
+      className="site-shell"
+      data-theme={theme}
+      data-large-text={access.text}
+      data-high-contrast={access.contrast}
+      data-underline-links={access.links}
+      data-reduce-motion={access.motion}
+    >
+      <AccessibilityPanel settings={access} onChange={setAccess} />
       <header className={headerCompact ? "site-header is-compact" : "site-header"}>
         <a className="wordmark" href="#home" aria-label="Nico Guirnalda, home" onClick={closeMenu}>
           NG<span>.</span>
