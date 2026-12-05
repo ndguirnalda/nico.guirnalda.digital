@@ -168,12 +168,9 @@ html {
   border-radius: 99px;
   color: #d8d7d1;
   display: inline-flex;
-  font-size: 10px;
-  font-weight: 600;
-  gap: 7px;
-  letter-spacing: 0.08em;
-  padding: 5px 9px 5px 5px;
-  text-transform: uppercase;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
   transition:
     background 180ms ease,
     border-color 180ms ease,
@@ -313,15 +310,49 @@ html {
   position: relative;
 }
 
-.hero::before {
-  border: 1px solid rgba(244, 216, 11, 0.25);
-  border-radius: 50%;
+@property --neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 295deg;
+}
+
+.hero::before,
+.education-card::before {
+  background: conic-gradient(
+    from var(--neon-angle),
+    rgb(244 216 11 / 25%),
+    rgb(244 216 11 / 25%) 72%,
+    var(--yellow) 92%,
+    #fff9ad 97%,
+    rgb(244 216 11 / 25%)
+  );
   content: "";
-  height: 520px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  pointer-events: none;
   position: absolute;
+}
+
+.hero::before {
+  border-radius: 50%;
+  height: 520px;
   right: -260px;
   top: 20px;
   width: 520px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before,
+  .education-card::before {
+    animation: neon-border-orbit 6s linear infinite;
+  }
+}
+
+@keyframes neon-border-orbit {
+  to {
+    --neon-angle: 655deg;
+  }
 }
 
 .hero-kicker {
@@ -581,6 +612,15 @@ html {
   border-color: var(--ink);
   color: var(--yellow);
   transform: translateY(-2px);
+}
+
+.site-shell[data-theme="night"] .resume-button {
+  color: var(--ink);
+}
+
+.site-shell[data-theme="night"] .resume-button:hover {
+  background: #fff9ad;
+  border-color: #fff9ad;
 }
 
 .resume-button .arrow {
@@ -1273,6 +1313,12 @@ html {
   position: relative;
 }
 
+.education-card::before {
+  inset: -1px;
+  padding: 2px;
+  z-index: 1;
+}
+
 .education-card::after {
   background: var(--yellow);
   bottom: 0;
@@ -1416,6 +1462,12 @@ footer a:hover {
 
 footer > a {
   justify-self: end;
+}
+
+.header-cta,
+.menu-button {
+  min-height: 44px;
+  padding-inline: 10px;
 }
 
 @media (max-width: 900px) {

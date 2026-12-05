@@ -321,14 +321,14 @@ export default function App() {
           <button
             className="theme-toggle"
             type="button"
-            aria-label={`Switch to ${theme === "day" ? "night" : "day"} mode`}
+            aria-label="Night mode"
             aria-pressed={theme === "night"}
+            title={`Switch to ${theme === "day" ? "night" : "day"} mode`}
             onClick={() => setTheme((current) => (current === "day" ? "night" : "day"))}
           >
             <span className="theme-toggle-icon">
               <ThemeIcon theme={theme} />
             </span>
-            <span>{theme === "day" ? "Day" : "Night"}</span>
           </button>
           <a className="header-cta" href="#contact">
             Let&apos;s talk <ArrowIcon />
