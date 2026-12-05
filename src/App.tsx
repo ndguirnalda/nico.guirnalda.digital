@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const skills = [
   {
@@ -235,6 +235,40 @@ function ProjectVisual({ type }: { type: string }) {
 }
 
 export default function App() {
+  const proofPoints = useRef<HTMLDivElement>(null);
+  const [proofProgress, setProofProgress] = useState(1);
+
+  useEffect(() => {
+    const element = proofPoints.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!element || motion.matches || !("IntersectionObserver" in window)) return;
+
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        if (motion.matches) return;
+
+        const start = performance.now();
+        setProofProgress(0);
+        const tick = (now: number) => {
+          const elapsed = Math.min((now - start) / 1050, 1);
+          setProofProgress(motion.matches ? 1 : 1 - (1 - elapsed) ** 2);
+          if (elapsed < 1 && !motion.matches) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerCompact, setHeaderCompact] = useState(false);
   const [theme, setTheme] = useState<"day" | "night">(() => {
@@ -409,18 +443,24 @@ export default function App() {
               </div>
             </div>
           </div>
-          <div className="stats reveal" data-reveal>
+          <div className="stats reveal" data-reveal ref={proofPoints}>
             <div>
-              <strong>8+</strong>
+              <strong aria-hidden="true" className="tabular-nums">
+                {Math.floor(8 * proofProgress)}+
+              </strong>
               <span>
+                <span className="sr-only">8+ </span>
                 Years of
                 <br />
                 professional experience
               </span>
             </div>
             <div>
-              <strong>5+</strong>
+              <strong aria-hidden="true" className="tabular-nums">
+                {Math.floor(5 * proofProgress)}+
+              </strong>
               <span>
+                <span className="sr-only">5+ </span>
                 Design and technology
                 <br />
                 certifications
