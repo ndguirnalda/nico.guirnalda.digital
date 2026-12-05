@@ -1408,15 +1408,45 @@ html {
 }
 
 .contact h2 {
+  color: #828188;
   font: 600 clamp(64px, 12.5vw, 180px)/0.78 var(--display);
   letter-spacing: -0.08em;
   margin: 28px 0 85px;
 }
 
 .contact h2 em {
-  color: var(--yellow);
   font-family: Georgia, serif;
   font-weight: 400;
+}
+
+.contact-headline-spot {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contact-headline {
+    position: relative;
+  }
+
+  .contact-headline-text {
+    display: block;
+    filter: blur(2px);
+  }
+
+  .contact-headline:hover .contact-headline-spot {
+    color: #e3e5ff;
+    display: block;
+    inset: 0;
+    mask-image: radial-gradient(
+      circle 105px at var(--spot-x, -200px) var(--spot-y, -200px),
+      #000 35%,
+      transparent 100%
+    );
+    pointer-events: none;
+    position: absolute;
+    text-shadow: 0 0 14px rgb(156 167 255 / 32%);
+    user-select: none;
+  }
 }
 
 .contact-button {

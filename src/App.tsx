@@ -592,10 +592,24 @@ export default function App() {
             <span>Based anywhere · Working worldwide</span>
           </div>
           <p className="contact-eyebrow">Have an idea in mind?</p>
-          <h2>
-            Let&apos;s make it
-            <br />
-            <em>happen.</em>
+          <h2
+            className="contact-headline"
+            onPointerMove={({ currentTarget, clientX, clientY }) => {
+              const { left, top } = currentTarget.getBoundingClientRect();
+              currentTarget.style.setProperty("--spot-x", `${clientX - left}px`);
+              currentTarget.style.setProperty("--spot-y", `${clientY - top}px`);
+            }}
+          >
+            <span className="contact-headline-text">
+              Let&apos;s make it
+              <br />
+              <em>happen.</em>
+            </span>
+            <span className="contact-headline-spot" aria-hidden="true">
+              Let&apos;s make it
+              <br />
+              <em>happen.</em>
+            </span>
           </h2>
           <a className="contact-button" href="mailto:nicoguirnalda@yahoo.com">
             <span>nicoguirnalda@yahoo.com</span>
