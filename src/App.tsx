@@ -234,7 +234,25 @@ function ProjectVisual({ type }: { type: string }) {
   );
 }
 
+const heroIntro =
+  "I'm Nico Guirnalda, a web and graphic designer creating thoughtful interfaces, brand visuals and digital experiences.";
+
 export default function App() {
+  const [typingIntro, setTypingIntro] = useState(false);
+  const [introLength, setIntroLength] = useState(0);
+
+  useEffect(() => {
+    if (!typingIntro || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let length = 0;
+    const timer = window.setInterval(() => {
+      length += 1;
+      setIntroLength(length);
+      if (length >= heroIntro.length) window.clearInterval(timer);
+    }, 24);
+    return () => window.clearInterval(timer);
+  }, [typingIntro]);
+
   const proofPoints = useRef<HTMLDivElement>(null);
   const [proofProgress, setProofProgress] = useState(1);
 
@@ -391,10 +409,20 @@ export default function App() {
             <span className="hero-line hero-line-second">experiences that</span>
             <em>move people.</em>
           </h1>
-          <div className="hero-bottom">
-            <p>
-              I&apos;m Nico Guirnalda, a web and graphic designer creating thoughtful interfaces,
-              brand visuals and digital experiences.
+          <div
+            className="hero-bottom"
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget && event.animationName === "hero-copy-in") {
+                setTypingIntro(true);
+              }
+            }}
+          >
+            <p className="hero-intro">
+              <span className="hero-intro-full">{heroIntro}</span>
+              <span className="hero-intro-typed" aria-hidden="true">
+                {heroIntro.slice(0, introLength)}
+                <span className="hero-intro-pending">{heroIntro.slice(introLength)}</span>
+              </span>
             </p>
             <a className="circle-link" href="#work" aria-label="Explore selected work">
               <ArrowIcon diagonal />

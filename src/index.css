@@ -480,6 +480,33 @@ html {
   max-width: 490px;
 }
 
+.hero-intro-typed {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro {
+    display: grid;
+  }
+
+  .hero-intro-full,
+  .hero-intro-typed {
+    grid-area: 1 / 1;
+  }
+
+  .hero-intro-full {
+    opacity: 0;
+  }
+
+  .hero-intro-typed {
+    display: block;
+  }
+
+  .hero-intro-pending {
+    visibility: hidden;
+  }
+}
+
 .circle-link {
   align-items: center;
   background: var(--yellow);
