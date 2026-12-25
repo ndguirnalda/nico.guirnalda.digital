@@ -12,7 +12,8 @@
 :root {
   --ink: #0b0b0a;
   --paper: #f3f1e9;
-  --yellow: #f4d80b;
+  --electric-blue: #68e595;
+  --ice-blue: #d4ffe2;
   --muted: #a4a39c;
   --line: rgba(11, 11, 10, 0.17);
   --display: "Bricolage Grotesque", sans-serif;
@@ -40,13 +41,13 @@ html {
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--yellow);
+    outline: 2px solid var(--electric-blue);
     outline-offset: 5px;
   }
 }
 
 ::selection {
-  background: var(--yellow);
+  background: var(--electric-blue);
   color: var(--ink);
 }
 
@@ -110,7 +111,7 @@ html {
 }
 
 .wordmark span {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .site-nav {
@@ -134,7 +135,7 @@ html {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .header-actions {
@@ -163,7 +164,7 @@ html {
 }
 
 .header-cta .arrow {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .menu-button {
@@ -188,13 +189,13 @@ html {
 
 .theme-toggle:hover {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(244, 216, 11, 0.5);
+  border-color: color-mix(in srgb, var(--electric-blue) 50%, transparent);
   color: #fff;
 }
 
 .theme-toggle-icon {
   align-items: center;
-  background: var(--yellow);
+  background: var(--electric-blue);
   border-radius: 50%;
   color: var(--ink);
   display: flex;
@@ -233,7 +234,7 @@ html {
 
 .site-shell[data-theme="night"] .section-label span,
 .site-shell[data-theme="night"] .experience-index {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .site-shell[data-theme="night"] .about-copy p,
@@ -274,7 +275,7 @@ html {
 }
 
 .site-shell[data-theme="night"] .project-card:nth-child(even) {
-  background: var(--yellow);
+  background: var(--electric-blue);
   color: var(--ink);
 }
 
@@ -282,8 +283,12 @@ html {
   color: #b5b4ae;
 }
 
-.site-shell[data-theme="night"] .project-card:nth-child(even) p {
-  color: #5c5b56;
+.site-shell .project-card:nth-child(even) :is(p, .project-number, .project-count) {
+  color: #193527;
+}
+
+.site-shell[data-theme="day"] :is(.about, .work) a:focus-visible {
+  outline-color: #145b36;
 }
 
 .site-shell[data-theme="night"] .project-card:not(:nth-child(even)) .tag-row span {
@@ -330,11 +335,11 @@ html {
 .education-card::before {
   background: conic-gradient(
     from var(--neon-angle),
-    rgb(244 216 11 / 25%),
-    rgb(244 216 11 / 25%) 72%,
-    var(--yellow) 92%,
-    #fff9ad 97%,
-    rgb(244 216 11 / 25%)
+    color-mix(in srgb, var(--electric-blue) 25%, transparent),
+    color-mix(in srgb, var(--electric-blue) 25%, transparent) 72%,
+    var(--electric-blue) 92%,
+    var(--ice-blue) 97%,
+    color-mix(in srgb, var(--electric-blue) 25%, transparent)
   );
   content: "";
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -385,9 +390,9 @@ html {
 }
 
 .status-dot {
-  background: var(--yellow);
+  background: var(--electric-blue);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(244, 216, 11, 0.11);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--electric-blue) 11%, transparent);
   height: 7px;
   width: 7px;
 }
@@ -410,7 +415,7 @@ html {
 }
 
 .hero h1 em {
-  color: var(--yellow);
+  color: var(--electric-blue);
   display: block;
   font-family: var(--accent);
   font-style: normal;
@@ -509,7 +514,7 @@ html {
 
 .circle-link {
   align-items: center;
-  background: var(--yellow);
+  background: var(--electric-blue);
   border-radius: 50%;
   color: var(--ink);
   display: flex;
@@ -548,7 +553,7 @@ html {
 }
 
 .hero-orbit i {
-  background: var(--yellow);
+  background: var(--electric-blue);
   border-radius: 50%;
   height: 3px;
   width: 3px;
@@ -573,7 +578,7 @@ html {
 }
 
 .section-label.light span {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .about {
@@ -638,8 +643,8 @@ html {
 
 .resume-button {
   align-items: center;
-  background: var(--yellow);
-  border: 1px solid var(--yellow);
+  background: var(--electric-blue);
+  border: 1px solid var(--electric-blue);
   display: inline-flex;
   font-size: 13px;
   font-weight: 600;
@@ -655,7 +660,7 @@ html {
 .resume-button:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--yellow);
+  color: var(--electric-blue);
   transform: translateY(-2px);
 }
 
@@ -664,8 +669,8 @@ html {
 }
 
 .site-shell[data-theme="night"] .resume-button:hover {
-  background: #fff9ad;
-  border-color: #fff9ad;
+  background: var(--ice-blue);
+  border-color: var(--ice-blue);
 }
 
 .resume-button .arrow {
@@ -809,7 +814,7 @@ html {
 }
 
 .experience-row.is-visible .experience-marker i {
-  background: var(--yellow);
+  background: var(--electric-blue);
   border-color: var(--ink);
   transform: scale(1.15);
 }
@@ -843,15 +848,21 @@ html {
 
 .reveal {
   opacity: 0;
-  transform: translateY(34px);
+  transform: perspective(1100px) translate3d(0, 32px, -48px) rotateX(8deg);
+  transform-origin: center top;
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal:focus-within {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+.reveal:focus-within {
+  transition-duration: 0s;
 }
 
 .experience-list.reveal {
@@ -859,12 +870,13 @@ html {
 }
 
 .experience-row.reveal {
-  transform: translateX(28px);
+  transform: perspective(1100px) translate3d(18px, 12px, -24px) rotateY(-5deg);
   transition-duration: 650ms;
 }
 
-.experience-row.reveal.is-visible {
-  transform: translateX(0);
+.experience-row.reveal.is-visible,
+.experience-row.reveal:focus-within {
+  transform: none;
 }
 
 .skills-heading,
@@ -900,13 +912,13 @@ html {
 }
 
 .skill-row:hover {
-  background: var(--yellow);
+  background: var(--electric-blue);
   color: var(--ink);
   padding: 0 24px;
 }
 
 .skill-number {
-  color: var(--yellow);
+  color: var(--electric-blue);
   font-family: var(--display);
   font-size: 12px;
 }
@@ -970,7 +982,7 @@ html {
 }
 
 .project-card:nth-child(even) {
-  background: var(--yellow);
+  background: var(--electric-blue);
 }
 
 .project-card:nth-child(3) {
@@ -1051,7 +1063,7 @@ html {
 }
 
 .dash-side b {
-  color: var(--yellow);
+  color: var(--electric-blue);
   font-family: var(--display);
   font-size: 13px;
 }
@@ -1097,7 +1109,7 @@ html {
 }
 
 .dash-chart i {
-  background: var(--yellow);
+  background: var(--electric-blue);
   height: 25%;
   width: 7%;
 }
@@ -1146,7 +1158,7 @@ html {
 }
 
 .studio-mark {
-  color: var(--yellow);
+  color: var(--electric-blue);
   font: 700 20px var(--display);
 }
 
@@ -1173,7 +1185,7 @@ html {
 }
 
 .studio-copy strong::first-line {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .studio-index {
@@ -1197,7 +1209,7 @@ html {
 
 .health-top i {
   align-items: center;
-  background: var(--yellow);
+  background: var(--electric-blue);
   border-radius: 50%;
   display: flex;
   font-style: normal;
@@ -1229,7 +1241,7 @@ html {
 }
 
 .health-score strong {
-  color: var(--yellow);
+  color: var(--electric-blue);
   font: 600 66px var(--display);
   letter-spacing: -0.08em;
   margin: auto 0;
@@ -1262,7 +1274,7 @@ html {
   height: 63%;
 }
 .health-bars span:nth-child(6) {
-  background: var(--yellow);
+  background: var(--electric-blue);
   height: 90%;
 }
 
@@ -1285,7 +1297,7 @@ html {
 
 .project-link:hover {
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--electric-blue);
   transform: rotate(8deg);
 }
 
@@ -1300,7 +1312,7 @@ html {
 
 .behance-cta {
   align-items: center;
-  background: var(--yellow);
+  background: var(--electric-blue);
   color: var(--ink);
   display: flex;
   font: 500 clamp(25px, 4vw, 52px) var(--display);
@@ -1324,7 +1336,7 @@ html {
 
 .behance-cta:hover {
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .credentials {
@@ -1342,7 +1354,7 @@ html {
 }
 
 .credential-kicker {
-  color: var(--yellow);
+  color: var(--electric-blue);
   display: block;
   font-size: 10px;
   font-weight: 600;
@@ -1364,7 +1376,7 @@ html {
 }
 
 .education-card::after {
-  background: var(--yellow);
+  background: var(--electric-blue);
   bottom: 0;
   content: "";
   height: 8px;
@@ -1417,7 +1429,7 @@ html {
 }
 
 .certification-list article > span {
-  color: var(--yellow);
+  color: var(--electric-blue);
   flex: 0 0 auto;
   font-size: 11px;
   padding-top: 5px;
@@ -1505,7 +1517,7 @@ html {
 }
 
 .contact-button:hover {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 .contact-button .arrow {
@@ -1532,7 +1544,7 @@ footer a {
 }
 
 footer a:hover {
-  color: var(--yellow);
+  color: var(--electric-blue);
 }
 
 footer > a {
@@ -1569,7 +1581,7 @@ footer > a {
 
   .menu-icon,
   .menu-icon::after {
-    background: var(--yellow);
+    background: var(--electric-blue);
     content: "";
     display: block;
     height: 1px;

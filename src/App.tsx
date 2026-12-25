@@ -275,7 +275,7 @@ function AccessibilityPanel({
         aria-expanded={open}
         aria-controls="accessibility-settings"
         onClick={() => setOpen(!open)}
-        className="grid size-12 cursor-pointer place-items-center rounded-full bg-[#f4d80b] text-[#0b0b0a] shadow-lg ring-1 ring-[#0b0b0a]"
+        className="grid size-12 cursor-pointer place-items-center rounded-full bg-(--electric-blue) text-[#0b0b0a] shadow-lg ring-1 ring-[#0b0b0a]"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current stroke-2">
           <circle cx="12" cy="4" r="2" />
@@ -286,7 +286,7 @@ function AccessibilityPanel({
         id="accessibility-settings"
         aria-labelledby="accessibility-title"
         hidden={!open}
-        className="order-first max-h-[calc(100dvh-6rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto border border-[#f4d80b] bg-[#11110f] p-4 text-sm text-white shadow-xl"
+        className="order-first max-h-[calc(100dvh-6rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto border border-(--electric-blue) bg-[#11110f] p-4 text-sm text-white shadow-xl"
       >
         <div className="mb-2 flex items-center justify-between gap-2">
           <h2 id="accessibility-title" className="text-lg font-bold">Accessibility</h2>
@@ -301,11 +301,11 @@ function AccessibilityPanel({
               type="checkbox"
               checked={settings[key]}
               onChange={(event) => onChange({ ...settings, [key]: event.target.checked })}
-              className="size-5 accent-[#f4d80b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d80b]"
+              className="size-5 accent-(--electric-blue) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--electric-blue)"
             />
           </label>
         ))}
-        <button type="button" onClick={() => onChange(defaultAccess)} className="mt-2 min-h-11 w-full cursor-pointer bg-[#f4d80b] font-semibold text-[#0b0b0a]">
+        <button type="button" onClick={() => onChange(defaultAccess)} className="mt-2 min-h-11 w-full cursor-pointer bg-(--electric-blue) font-semibold text-[#0b0b0a]">
           Reset settings
         </button>
       </section>
@@ -398,7 +398,11 @@ export default function App() {
   useEffect(() => {
     const revealElements = document.querySelectorAll<HTMLElement>("[data-reveal]");
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      access.motion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
       revealElements.forEach((element) => element.classList.add("is-visible"));
       return;
     }
@@ -412,12 +416,14 @@ export default function App() {
           }
         });
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
 
-    revealElements.forEach((element) => observer.observe(element));
+    revealElements.forEach((element) => {
+      if (!element.classList.contains("is-visible")) observer.observe(element);
+    });
     return () => observer.disconnect();
-  }, []);
+  }, [access.motion]);
 
   return (
     <div
@@ -750,7 +756,8 @@ export default function App() {
           </div>
           <p className="contact-eyebrow">Have an idea in mind?</p>
           <h2
-            className="contact-headline"
+            className="contact-headline reveal"
+            data-reveal
             onPointerMove={({ currentTarget, clientX, clientY }) => {
               const { left, top } = currentTarget.getBoundingClientRect();
               currentTarget.style.setProperty("--spot-x", `${clientX - left}px`);
